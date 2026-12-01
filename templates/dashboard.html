@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - IronSage AI{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="margin-top: 4rem;">
+    <!-- Dashboard Header -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="text-white display-5 font-weight-bold">Welcome, {{ current_user.username }}</h1>
+            <p class="text-secondary mb-0">Monitor your biological progress logs and metrics calculations here.</p>
+        </div>
+        <div class="text-lg-end">
+            <span class="badge badge-cyan fs-6"><i class="bi bi-shield-lock me-1"></i> Secure Member</span>
+        </div>
+    </div>
+
+    <!-- Calculations Log Sheets -->
+    <div class="row g-4">
+        
+        <!-- BMI History Card -->
+        <div class="col-lg-4">
+            <div class="glass-card shadow-sm h-100">
+                <h3 class="h4 text-white border-bottom border-secondary pb-2 mb-3">
+                    <i class="bi bi-calculator me-2 text-cyan"></i> BMI Logs
+                </h3>
+                {% if bmi_logs %}
+                    <div class="overflow-y-auto" style="max-height: 350px;">
+                        {% for log in bmi_logs %}
+                            <div class="log-row py-2">
+                                <div class="d-flex justify-content-between">
+                                    <strong class="text-white">{{ log.outputs.bmi }} ({{ log.outputs.category }})</strong>
+                                    <small class="text-muted">{{ log.created_at.strftime('%Y-%m-%d') }}</small>
+                                </div>
+                                <small class="text-muted">Inputs: Height {{ log.inputs.height }} | Weight {{ log.inputs.weight }}</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-secondary small mb-3">No BMI log history detected.</p>
+                        <a href="{{ url_for('bmi.index') }}" class="btn btn-cyan btn-sm">Calculate Now</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Calorie History Card -->
+        <div class="col-lg-4">
+            <div class="glass-card shadow-sm h-100">
+                <h3 class="h4 text-white border-bottom border-secondary pb-2 mb-3">
+                    <i class="bi bi-fire me-2 text-cyan"></i> Calorie Logs
+                </h3>
+                {% if calorie_logs %}
+                    <div class="overflow-y-auto" style="max-height: 350px;">
+                        {% for log in calorie_logs %}
+                            <div class="log-row py-2">
+                                <div class="d-flex justify-content-between">
+                                    <strong class="text-white">{{ log.outputs.caloric_target }} kcal</strong>
+                                    <small class="text-muted">{{ log.created_at.strftime('%Y-%m-%d') }}</small>
+                                </div>
+                                <small class="text-muted">Goal: {{ log.outputs.goal_text }}</small><br>
+                                <small class="text-muted">Macros: P: {{ log.outputs.macros.protein_g }}g | C: {{ log.outputs.macros.carb_g }}g | F: {{ log.outputs.macros.fat_g }}g</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-secondary small mb-3">No Calorie log history detected.</p>
+                        <a href="{{ url_for('calories.index') }}" class="btn btn-cyan btn-sm">Calculate Now</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Protein History Card -->
+        <div class="col-lg-4">
+            <div class="glass-card shadow-sm h-100">
+                <h3 class="h4 text-white border-bottom border-secondary pb-2 mb-3">
+                    <i class="bi bi-egg-fried me-2 text-cyan"></i> Protein Logs
+                </h3>
+                {% if protein_logs %}
+                    <div class="overflow-y-auto" style="max-height: 350px;">
+                        {% for log in protein_logs %}
+                            <div class="log-row py-2">
+                                <div class="d-flex justify-content-between">
+                                    <strong class="text-white">{{ log.outputs.protein_target_g }}g</strong>
+                                    <small class="text-muted">{{ log.created_at.strftime('%Y-%m-%d') }}</small>
+                                </div>
+                                <small class="text-muted">Goal: {{ log.inputs.goal }} | Activity: {{ log.inputs.activity_level }}</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-secondary small mb-3">No Protein log history detected.</p>
+                        <a href="{{ url_for('protein.index') }}" class="btn btn-cyan btn-sm">Calculate Now</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

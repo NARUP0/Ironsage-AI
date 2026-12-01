@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - IronSage AI{% endblock %}
+
+{% block content %}
+<div class="container d-flex flex-column align-items-center justify-content-center" style="min-height: 80vh; margin-top: 4rem; position: relative;">
+    <div class="hero-glow" style="width: 400px; height: 400px;"></div>
+    
+    <div class="glass-card shadow-lg p-5 w-100" style="max-width: 450px; z-index: 1;">
+        <div class="text-center mb-4">
+            <h2 class="text-white font-weight-bold">Welcome Back</h2>
+            <p class="text-secondary">Sign in to your fitness dashboard and log stats</p>
+        </div>
+
+        <form action="{{ url_for('auth.login') }}" method="POST">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0 text-cyan" style="border: 1px solid rgba(255,255,255,0.1);"><i class="bi bi-person-fill"></i></span>
+                    <input type="text" name="username" id="username" class="form-control form-glass border-start-0" placeholder="Enter username" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0 text-cyan" style="border: 1px solid rgba(255,255,255,0.1);"><i class="bi bi-lock-fill"></i></span>
+                    <input type="password" name="password" id="password" class="form-control form-glass border-start-0" placeholder="Enter password" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-cyan w-100 py-2">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="mb-0 text-secondary" style="font-size: 0.9rem;">
+                New to IronSage? <a href="{{ url_for('auth.register') }}" class="text-cyan text-decoration-none font-weight-bold">Create an account</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

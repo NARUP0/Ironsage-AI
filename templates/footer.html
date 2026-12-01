@@ -1,0 +1,27 @@
+<footer class="footer mt-auto py-4" style="background-color: var(--bg-darker); border-top: 1px solid rgba(255, 255, 255, 0.05);">
+    <div class="container text-center">
+        <div class="row align-items-center">
+            <div class="col-md-4 text-md-start mb-3 mb-md-0">
+                <a class="d-flex align-items-center justify-content-center justify-content-md-start text-decoration-none" href="{{ url_for('home.index') }}">
+                    <i class="bi bi-shield-shaded me-2 text-cyan" style="color: var(--accent-cyan);"></i>
+                    <h5 class="mb-0 text-white font-weight-bold">IronSage AI</h5>
+                </a>
+            </div>
+            <div class="col-md-4 mb-3 mb-md-0">
+                <small class="text-muted">&copy; 2026 IronSage AI. Engineered with Scientific Fitness Principles.</small>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="#" class="text-muted me-3 text-decoration-none hover-cyan"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" class="text-muted me-3 text-decoration-none hover-cyan"><i class="bi bi-github"></i></a>
+                <a href="#" class="text-muted text-decoration-none hover-cyan"><i class="bi bi-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .hover-cyan:hover {
+        color: var(--accent-cyan) !important;
+        transition: var(--transition-smooth);
+    }
+</style>

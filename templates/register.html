@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - IronSage AI{% endblock %}
+
+{% block content %}
+<div class="container d-flex flex-column align-items-center justify-content-center" style="min-height: 85vh; margin-top: 4rem; position: relative;">
+    <div class="hero-glow" style="width: 400px; height: 400px;"></div>
+    
+    <div class="glass-card shadow-lg p-5 w-100" style="max-width: 450px; z-index: 1;">
+        <div class="text-center mb-4">
+            <h2 class="text-white font-weight-bold">Create Account</h2>
+            <p class="text-secondary">Register to start tracking calculations and chat records</p>
+        </div>
+
+        <form action="{{ url_for('auth.register') }}" method="POST">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0 text-cyan" style="border: 1px solid rgba(255,255,255,0.1);"><i class="bi bi-person-fill"></i></span>
+                    <input type="text" name="username" id="username" class="form-control form-glass border-start-0" placeholder="Alphanumeric, 3-20 chars" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0 text-cyan" style="border: 1px solid rgba(255,255,255,0.1);"><i class="bi bi-envelope-fill"></i></span>
+                    <input type="email" name="email" id="email" class="form-control form-glass border-start-0" placeholder="e.g. name@domain.com" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0 text-cyan" style="border: 1px solid rgba(255,255,255,0.1);"><i class="bi bi-lock-fill"></i></span>
+                    <input type="password" name="password" id="password" class="form-control form-glass border-start-0" placeholder="At least 6 characters" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-cyan w-100 py-2">
+                <i class="bi bi-person-plus-fill me-1"></i> Register Account
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="mb-0 text-secondary" style="font-size: 0.9rem;">
+                Already have an account? <a href="{{ url_for('auth.login') }}" class="text-cyan text-decoration-none font-weight-bold">Sign in here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Coach Chat - IronSage AI{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="margin-top: 4rem;">
+    <!-- Breadcrumb -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-white h2 font-weight-bold mb-0">AI Fitness Coach</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb bg-transparent p-0 mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('home.index') }}" class="text-cyan">Home</a></li>
+                <li class="breadcrumb-item active text-white" aria-current="page">AI Coach</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="row g-4">
+        <!-- Sidebar: Chat Sessions list -->
+        <div class="col-lg-3">
+            <div class="glass-card shadow-lg p-3">
+                <h4 class="h5 text-white mb-3"><i class="bi bi-chat-left-text me-2 text-cyan"></i> Discussions</h4>
+                
+                <!-- New Session Button -->
+                <form action="{{ url_for('ai.create_session') }}" method="POST" class="mb-3">
+                    <input type="text" name="title" class="form-control form-glass form-control-sm mb-2" placeholder="e.g. Legs Program" required>
+                    <button type="submit" class="btn btn-cyan btn-sm w-100">
+                        <i class="bi bi-plus-lg me-1"></i> New Discussion
+                    </button>
+                </form>
+
+                <div class="list-group list-group-flush border-top border-secondary overflow-y-auto" style="max-height: 300px;">
+                    {% for sess in sessions %}
+                        <div class="list-group-item bg-transparent text-secondary border-0 px-1 py-2 border-bottom border-secondary d-flex justify-content-between align-items-center">
+                            <span class="text-white {% if sess.id == active_session.id %}text-cyan font-weight-bold{% endif %}" style="font-size: 0.9rem;">
+                                {% if sess.id == active_session.id %}
+                                    <i class="bi bi-chevron-right me-1 text-cyan"></i>
+                                {% endif %}
+                                {{ sess.title }}
+                            </span>
+                            <small class="text-muted" style="font-size: 0.75rem;">{{ sess.created_at.strftime('%m/%d') }}</small>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="col-lg-9">
+            <div class="glass-card shadow-lg p-3 d-flex flex-column h-100">
+                
+                <!-- Chat Window Header -->
+                <div class="border-bottom border-secondary pb-2 mb-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="h5 text-white mb-0">{{ active_session.title }}</h3>
+                        <small class="text-muted">Conversing with IronSage AI Fitness Coach</small>
+                    </div>
+                </div>
+
+                <!-- Chat Messages Scroll Area -->
+                <div class="chat-window mb-3 d-flex flex-column" id="chat-window">
+                    <!-- Initial Welcome Message if empty -->
+                    {% if not messages %}
+                        <div class="message-bubble message-ai">
+                            <h3>Welcome to IronSage Coaching Portal</h3>
+                            I'm your AI fitness intelligence coach. You can ask me about:
+                            <ul>
+                                <li>Custom Workout Routing: How to split and scale exercises.</li>
+                                <li>Dietary Macros: Calculating protein target and carb cycles.</li>
+                                <li>Metabolic Metrics: Understanding BMR, TDEE, and calorie tracking.</li>
+                            </ul>
+                            <br>
+                            How can I help you optimize your training today?
+                            <br><br>
+                            <em>*Disclaimer: IronSage recommendations are for informational purposes. Consult a physician before starting any diet or exercise program.*</em>
+                        </div>
+                    {% endif %}
+
+                    {% for msg in messages %}
+                        <div class="message-bubble {% if msg.sender == 'user' %}message-user{% else %}message-ai{% endif %}"
+                             {% if msg.sender == 'ai' %}data-raw-markdown="{{ msg.content | e }}"{% endif %}>
+                            {% if msg.sender == 'ai' %}
+                                {# Raw content stored in data attribute; JS renders markdown on DOMContentLoaded #}
+                            {% else %}
+                                {{ msg.content }}
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Input Message Form -->
+                <form id="chat-form" class="mt-auto">
+                    <input type="hidden" id="active-session-id" value="{{ active_session.id }}">
+                    <div class="input-group">
+                        <input type="text" id="chat-input" class="form-control form-glass" placeholder="Ask about workouts, protein, calories..." required autocomplete="off">
+                        <button class="btn btn-cyan px-4" type="submit">
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

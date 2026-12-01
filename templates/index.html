@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}IronSage AI - Elite Fitness Intelligence Platform{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="hero-glow"></div>
+    <div class="container position-relative" style="z-index: 1;">
+        <span class="badge badge-cyan mb-3">Version 1.0 Foundation</span>
+        <h1 class="display-4 font-weight-bold text-white mb-3" style="font-size: 3.5rem;">
+            Forge Your Physical Prime with <span class="text-cyan" style="color: var(--accent-cyan); text-shadow: 0 0 15px rgba(102, 252, 241, 0.25);">IronSage AI</span>
+        </h1>
+        <p class="lead mx-auto mb-5" style="max-width: 700px; font-size: 1.2rem; color: var(--text-secondary);">
+            The ultimate sports intelligence engine. Calculate metabolic benchmarks, layout progressive hypertrophy plans, construct macro strategies, and converse with an expert AI coach.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('ai.index') }}" class="btn btn-cyan px-4 py-2">
+                <i class="bi bi-chat-dots-fill me-2"></i> Chat with AI Coach
+            </a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-outline-custom px-4 py-2">
+                Create Free Account
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Grid -->
+<section class="py-5" style="background: rgba(8, 9, 12, 0.3);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="h1 text-white">Fitness Intelligence Suite</h2>
+            <p class="text-secondary mx-auto" style="max-width: 500px;">Explore our data-driven metabolic engines and specialized workout routing systems.</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- 1. AI Coach -->
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card h-100 d-flex flex-column">
+                    <div class="glass-card-icon">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <h3 class="h4 text-white mb-3">AI Coach</h3>
+                    <p class="text-secondary flex-grow-1">
+                        Get personalized training recommendations, nutritional reviews, and health tips instantly. Backed by expert local RAG queries.
+                    </p>
+                    <a href="{{ url_for('ai.index') }}" class="btn btn-cyan btn-sm mt-3 w-100">
+                        Consult Coach <i class="bi bi-chevron-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 2. BMI Calculator -->
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card h-100 d-flex flex-column">
+                    <div class="glass-card-icon">
+                        <i class="bi bi-calculator"></i>
+                    </div>
+                    <h3 class="h4 text-white mb-3">BMI Calculator</h3>
+                    <p class="text-secondary flex-grow-1">
+                        Compute Body Mass Index metrics, check ideal range thresholds, and identify target weight metrics safely.
+                    </p>
+                    <a href="{{ url_for('bmi.index') }}" class="btn btn-cyan btn-sm mt-3 w-100">
+                        Calculate BMI <i class="bi bi-chevron-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 3. Protein Calculator -->
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card h-100 d-flex flex-column">
+                    <div class="glass-card-icon">
+                        <i class="bi bi-egg-fried"></i>
+                    </div>
+                    <h3 class="h4 text-white mb-3">Protein Calculator</h3>
+                    <p class="text-secondary flex-grow-1">
+                        Find exact daily protein targets customized for body composition goals, activity multipliers, and training routines.
+                    </p>
+                    <a href="{{ url_for('protein.index') }}" class="btn btn-cyan btn-sm mt-3 w-100">
+                        Calculate Protein <i class="bi bi-chevron-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 4. Calorie Calculator -->
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card h-100 d-flex flex-column">
+                    <div class="glass-card-icon">
+                        <i class="bi bi-fire"></i>
+                    </div>
+                    <h3 class="h4 text-white mb-3">Calorie Calculator</h3>
+                    <p class="text-secondary flex-grow-1">
+                        Compute BMR and Total Daily Energy Expenditure (TDEE). Map daily goals to precise fat, protein, and carb splits.
+                    </p>
+                    <a href="{{ url_for('calories.index') }}" class="btn btn-cyan btn-sm mt-3 w-100">
+                        Calculate Calories <i class="bi bi-chevron-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 5. Workout Planner -->
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card h-100 d-flex flex-column">
+                    <div class="glass-card-icon">
+                        <i class="bi bi-activity"></i>
+                    </div>
+                    <h3 class="h4 text-white mb-3">Workout Planner</h3>
+                    <p class="text-secondary flex-grow-1">
+                        Generate tailored workout program splits targeting strength, mass-building hypertrophy, or muscular cardiovascular stamina.
+                    </p>
+                    <a href="{{ url_for('workout.index') }}" class="btn btn-cyan btn-sm mt-3 w-100">
+                        Plan Workouts <i class="bi bi-chevron-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 6. Nutrition Planner -->
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card h-100 d-flex flex-column">
+                    <div class="glass-card-icon">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+                    <h3 class="h4 text-white mb-3">Nutrition Planner</h3>
+                    <p class="text-secondary flex-grow-1">
+                        Build dietary templates matching vegetarian, vegan, ketogenic, or standard profiles. Map specific food items easily.
+                    </p>
+                    <a href="{{ url_for('nutrition.index') }}" class="btn btn-cyan btn-sm mt-3 w-100">
+                        Plan Diet <i class="bi bi-chevron-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Workout Planner - IronSage AI{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="margin-top: 4rem;">
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <h1 class="text-white display-5 font-weight-bold">Workout Planner</h1>
+            <p class="text-secondary">Forge your ideal training split. Balance recovery curves, adjust volume intensity, and follow customized expert routines.</p>
+        </div>
+        <div class="col-lg-6 text-lg-end">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-lg-end bg-transparent p-0 mb-0">
+                    <li class="breadcrumb-item"><a href="{{ url_for('home.index') }}" class="text-cyan">Home</a></li>
+                    <li class="breadcrumb-item active text-white" aria-current="page">Workout Planner</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Planner Form -->
+        <div class="col-lg-4">
+            <div class="glass-card shadow-lg">
+                <h3 class="h4 text-white mb-4"><i class="bi bi-calendar-event me-2 text-cyan"></i> Program Criteria</h3>
+                <form action="{{ url_for('workout.index') }}" method="POST">
+                    
+                    <div class="mb-3">
+                        <label for="goal" class="form-label">Training Goal</label>
+                        <select name="goal" id="goal" class="form-select form-glass">
+                            <option value="hypertrophy" {% if inputs.get('goal') == 'hypertrophy' %}selected{% endif %}>Hypertrophy (Muscle Size)</option>
+                            <option value="strength" {% if inputs.get('goal') == 'strength' %}selected{% endif %}>Absolute Strength (Heavy Load)</option>
+                            <option value="endurance" {% if inputs.get('goal') == 'endurance' %}selected{% endif %}>Muscular Endurance & HIIT</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="experience" class="form-label">Experience Level</label>
+                        <select name="experience" id="experience" class="form-select form-glass">
+                            <option value="beginner" {% if inputs.get('experience') == 'beginner' %}selected{% endif %}>Beginner (< 1 Year)</option>
+                            <option value="intermediate" {% if inputs.get('experience') == 'intermediate' %}selected{% endif %}>Intermediate (1-3 Years)</option>
+                            <option value="advanced" {% if inputs.get('experience') == 'advanced' %}selected{% endif %}>Advanced (3+ Years)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="days" class="form-label">Training Days Per Week</label>
+                        <select name="days" id="days" class="form-select form-glass">
+                            <option value="2" {% if inputs.get('days') == '2' %}selected{% endif %}>2 Days (Upper/Lower Split)</option>
+                            <option value="3" {% if inputs.get('days') == '3' %}selected{% endif %}>3 Days (Full Body or PPL)</option>
+                            <option value="4" {% if inputs.get('days') == '4' %}selected{% endif %}>4 Days (Upper/Lower Heavy)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-cyan w-100">
+                        <i class="bi bi-calendar-check me-1"></i> Generate Plan
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Plan Layout -->
+        <div class="col-lg-8">
+            {% if plan %}
+                <div class="glass-card shadow-lg">
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                        <div>
+                            <span class="badge badge-cyan">{{ plan.days_count }} Days / Week</span>
+                            <h2 class="text-white h3 mt-1 mb-0">{{ plan.goal_title }} Routine</h2>
+                        </div>
+                        <span class="text-muted fs-6">{{ plan.experience_title }} Level</span>
+                    </div>
+                    
+                    <p class="text-secondary mb-4 italic">
+                        <i class="bi bi-info-circle-fill text-cyan me-1"></i> {{ plan.summary }}
+                    </p>
+
+                    {% for session in plan.routine %}
+                        <div class="mb-5">
+                            <h4 class="h5 text-cyan border-bottom border-secondary pb-2 mb-3">
+                                <i class="bi bi-arrow-right-circle me-2"></i> {{ session.day }}
+                            </h4>
+                            <div class="table-responsive">
+                                <table class="table table-dark table-borderless align-middle mb-0">
+                                    <thead>
+                                        <tr class="text-muted border-bottom border-secondary">
+                                            <th scope="col" style="background: transparent;">Exercise</th>
+                                            <th scope="col" style="background: transparent; width: 12%;">Sets</th>
+                                            <th scope="col" style="background: transparent; width: 12%;">Reps</th>
+                                            <th scope="col" style="background: transparent; width: 15%;">Tempo</th>
+                                            <th scope="col" style="background: transparent; width: 15%;">Rest</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for ex in session.exercises %}
+                                            <tr class="log-row">
+                                                <td class="text-white font-weight-bold" style="background: transparent;">{{ ex.name }}</td>
+                                                <td style="background: transparent;">{{ ex.sets }}</td>
+                                                <td style="background: transparent;">{{ ex.reps }}</td>
+                                                <td class="text-secondary" style="background: transparent;"><code style="color: var(--accent-cyan);">{{ ex.tempo }}</code></td>
+                                                <td class="text-muted" style="background: transparent;">{{ ex.rest }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="glass-card shadow-lg h-100 d-flex flex-column align-items-center justify-content-center text-center p-5">
+                    <div class="glass-card-icon mb-3">
+                        <i class="bi bi-activity text-muted"></i>
+                    </div>
+                    <h3 class="h4 text-white">Awaiting Program Selection</h3>
+                    <p class="text-secondary" style="max-width: 320px;">Provide your goals, weekly frequency, and performance level to extract customizable workout sheets.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
