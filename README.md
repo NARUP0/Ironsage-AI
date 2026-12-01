@@ -14,7 +14,7 @@
 
 <br />
 
-<img src="docs/screenshots/hero.jpg" alt="IronSage AI Hero Landing Page" width="100%" />
+<img src="docs/screenshots/hero.png" alt="IronSage AI Hero Landing Page" width="100%" />
 
 </div>
 
@@ -36,64 +36,56 @@
 
 ## Interface Showcase
 
-### Core Platform & AI Coaching
+### AI Fitness Coach (Groq Llama 3.1 + Local RAG)
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <strong>AI Fitness Coach (Groq + Local RAG)</strong><br /><br />
-      <img src="docs/screenshots/ai-coach.jpg" alt="AI Fitness Coach Chat Interface" width="100%" />
-    </td>
-    <td width="50%" align="center">
-      <strong>Member Analytics Dashboard</strong><br /><br />
-      <img src="docs/screenshots/dashboard.jpg" alt="User Dashboard with Calculation Logs" width="100%" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <strong>Landing Hero & Navigation</strong><br /><br />
-      <img src="docs/screenshots/hero.jpg" alt="IronSage AI Landing Page" width="100%" />
-    </td>
-    <td width="50%" align="center">
-      <strong>Fitness Intelligence Suite</strong><br /><br />
-      <img src="docs/screenshots/features-suite.jpg" alt="Fitness Intelligence Suite Feature Cards" width="100%" />
-    </td>
-  </tr>
-</table>
+<img src="docs/screenshots/ai-coach.png" alt="AI Fitness Coach Chat Interface" width="100%" />
 
-### Metabolic Calculators
+<details>
+<summary><strong>Explore Platform Suite &amp; Member Analytics Dashboard</strong></summary>
+<br />
 
-<table>
-  <tr>
-    <td width="33.3%" align="center">
-      <strong>Calorie & Macro Target (TDEE)</strong><br /><br />
-      <img src="docs/screenshots/calorie-calculator.jpg" alt="Calorie and Macro Target Calculator" width="100%" />
-    </td>
-    <td width="33.3%" align="center">
-      <strong>Protein Requirements</strong><br /><br />
-      <img src="docs/screenshots/protein-calculator.jpg" alt="Protein Requirements Calculator" width="100%" />
-    </td>
-    <td width="33.3%" align="center">
-      <strong>Body Mass Index (BMI)</strong><br /><br />
-      <img src="docs/screenshots/bmi-calculator.jpg" alt="BMI Calculator" width="100%" />
-    </td>
-  </tr>
-</table>
+**Fitness Intelligence Suite**
+<img src="docs/screenshots/features-suite.png" alt="Fitness Intelligence Suite Feature Cards" width="100%" />
 
-### Training & Dietary Planners
+<br /><br />
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <strong>Workout Routine Generator</strong><br /><br />
-      <img src="docs/screenshots/workout-planner.jpg" alt="Workout Planner with Push Pull Split" width="100%" />
-    </td>
-    <td width="50%" align="center">
-      <strong>Nutrition & Meal Framework</strong><br /><br />
-      <img src="docs/screenshots/nutrition-planner.jpg" alt="Nutrition Planner and Daily Meals" width="100%" />
-    </td>
-  </tr>
-</table>
+**Member Analytics Dashboard**
+<img src="docs/screenshots/dashboard.png" alt="User Dashboard with Calculation Logs" width="100%" />
+
+</details>
+
+<details>
+<summary><strong>Explore Metabolic Calculators (TDEE, Protein, BMI)</strong></summary>
+<br />
+
+**Calorie & Macro Target (Mifflin-St Jeor TDEE)**
+<img src="docs/screenshots/calorie-calculator.png" alt="Calorie and Macro Target Calculator" width="100%" />
+
+<br /><br />
+
+**Daily Protein Requirements**
+<img src="docs/screenshots/protein-calculator.png" alt="Protein Requirements Calculator" width="100%" />
+
+<br /><br />
+
+**Body Mass Index (BMI) & Healthy Benchmarks**
+<img src="docs/screenshots/bmi-calculator.png" alt="BMI Calculator" width="100%" />
+
+</details>
+
+<details>
+<summary><strong>Explore Workout &amp; Nutrition Planners</strong></summary>
+<br />
+
+**Workout Routine Generator**
+<img src="docs/screenshots/workout-planner.png" alt="Workout Planner with Push Pull Split" width="100%" />
+
+<br /><br />
+
+**Nutrition & Daily Meal Framework**
+<img src="docs/screenshots/nutrition-planner.png" alt="Nutrition Planner and Daily Meals" width="100%" />
+
+</details>
 
 ---
 
