@@ -146,7 +146,7 @@ All `CalculatorLog`, `ChatSession`, and `ChatMessage` rows cascade on deletion a
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/ironsage-ai.git
+git clone https://github.com/NARUP0/ironsage-ai.git
 cd ironsage-ai
 ```
 
